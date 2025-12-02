@@ -4,35 +4,6 @@ import kotlin.math.abs
 import kotlin.math.floor
 
 fun main() {
-    val counter = Counter()
-    /*    Files.readAllLines(Path("input.txt")).forEach { action ->
-            val direction = action[0]
-            var valueToAdd = action.drop(1).toInt()
-
-            val limit = 99
-            while (valueToAdd > limit) {
-                if (direction == 'L') {
-                    counter.addLeft(limit)
-                } else {
-                    counter.addRight(limit)
-                }
-                valueToAdd -= limit
-                counter.printCurrent()
-            }
-
-            if (valueToAdd > 0) {
-                if (direction == 'L') {
-                    counter.addLeft(valueToAdd)
-                } else {
-                    counter.addRight(valueToAdd)
-                }
-                counter.printCurrent()
-            }
-
-        }
-        println("clicks ${counter.counts}")*/
-
-
     Files.readAllLines(Path("input.txt"))
         .map { action ->
             val direction = action[0]
@@ -65,34 +36,3 @@ data class State(
     val count: Int = 0,
 )
 
-class Counter() {
-    var current = 50
-    var counts = 0
-
-    fun addRight(value: Int) {
-        current += value
-        println("intermediate value $current")
-        if ((current) > 99) {
-            println("count increase")
-            counts++
-            current = current - 100
-        }
-
-    }
-
-    fun addLeft(value: Int) {
-        current -= value
-        println("intermediate value $current")
-        if ((current) < 0) {
-            println("count increase")
-            counts++
-        }
-        if (current < 0) {
-            current = 100 - abs(current)
-        }
-    }
-
-    fun printCurrent() {
-        println("Current : $current")
-    }
-}
